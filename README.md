@@ -1,8 +1,11 @@
-# ScamShield
+<p align="center">
+  <img src="docs/logo.png" alt="ScamShield logo" width="420">
+</p>
 
-**A community-driven platform to report and check scams.** People can look up a suspicious link, phone number, social media account or online seller before trusting it, and report it with evidence so others stay safe.
-
-> Report. Verify. Stay Safe.
+<p align="center">
+  <b>A community-driven platform to report and check scams.</b><br>
+  Look up a suspicious link, phone number, social media account or online seller before trusting it, and report it with evidence so others stay safe.
+</p>
 
 ## Why verified and unverified matter
 
