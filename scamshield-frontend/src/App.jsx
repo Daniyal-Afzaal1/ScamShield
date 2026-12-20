@@ -184,20 +184,21 @@ function Admin({ onNote }) {
 
 function Chat() {
   const [open, setOpen] = useState(false), [q, setQ] = useState(''), [busy, setBusy] = useState(false)
-  const [log, setLog] = useState([{ text: 'Hi. Send me a number or link, or ask about a scam type.' }])
+  const [log, setLog] = useState([{ text: 'Hi, I’m the ScamShield assistant. Send me a number or link to check, or ask about a scam.' }])
   const send = async e => {
     e.preventDefault()
     const text = q.trim()
     if (!text || busy) return
     setLog(l => [...l, { text, me: true }]); setQ(''); setBusy(true)
     let reply
-    try { reply = (await api.chat(text)).reply } catch (err) { reply = errText(err) }
+    const history = log.slice(1).slice(-6).map(m => ({ role: m.me ? 'user' : 'assistant', content: m.text }))
+    try { reply = (await api.chat(text, history)).reply } catch (err) { reply = errText(err) }
     setLog(l => [...l, { text: reply }]); setBusy(false)
   }
   return <>
     {open && <aside className="chat card card-body fade-in shadow">
       <b>ScamShield assistant</b>
-      <div className="log d-flex flex-column gap-2 my-2">{log.map((m, i) => <div key={i} className={`msg fade-in ${m.me ? 'me' : ''}`}>{m.text}</div>)}</div>
+      <div className="log d-flex flex-column gap-2 my-2">{log.map((m, i) => <div key={i} className={`msg fade-in ${m.me ? 'me' : ''}`}>{m.text}</div>)}{busy && <div className="msg fade-in text-secondary">Thinking…</div>}</div>
       <form className="d-flex gap-2" onSubmit={send}><input className="form-control" aria-label="Message" value={q} onChange={e => setQ(e.target.value)} /><button className="btn btn-primary" disabled={busy}>Send</button></form>
     </aside>}
     <button className="fab btn btn-primary shadow" onClick={() => setOpen(!open)}>{open ? 'Close chat' : 'Ask assistant'}</button>

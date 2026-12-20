@@ -21,7 +21,7 @@ export const api = {
   createReport: form => call('/reports', { method: 'POST', body: form }), // FormData with optional "evidence" file
   myReports: () => call('/reports/mine'),
   awareness: () => call('/awareness'),
-  chat: message => call('/chat', { method: 'POST', body: JSON.stringify({ message }) }),
+  chat: (message, history = []) => call('/chat', { method: 'POST', body: JSON.stringify({ message, history }) }),
   adminQueue: p => call('/admin/reports' + qs(p)),
   adminSetStatus: (id, status, note) => call(`/admin/reports/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status, note }) }),
   adminStats: () => call('/admin/stats')
